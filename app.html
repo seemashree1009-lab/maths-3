@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Derivative Calculator</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+color:white;
+height:100vh;
+
+/* purple + black background */
+background:linear-gradient(135deg,#000000,#6a0dad,#000000);
+}
+
+/* math symbol rows */
+.math-row{
+font-size:28px;
+color:rgba(255,255,255,0.15);
+letter-spacing:20px;
+margin-top:10px;
+}
+
+.calculator{
+
+background:black;
+width:520px;
+margin:60px auto;
+padding:35px;
+
+border-radius:15px;
+box-shadow:0 0 25px #a64dff;
+}
+
+input{
+width:85%;
+padding:12px;
+font-size:20px;
+margin:15px;
+border-radius:6px;
+border:none;
+}
+
+button{
+padding:12px 25px;
+font-size:20px;
+background:#6a0dad;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+background:#a64dff;
+}
+
+.result{
+margin-top:20px;
+font-size:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="math-row">∑ ∫ π √ ∆ ∞ ≈ ∑ ∫ π √ ∆ ∞</div>
+<div class="math-row">√ ∆ ∞ ≈ ∑ ∫ π √ ∆ ∞ ≈</div>
+
+<h1>Derivative Calculator</h1>
+
+<div class="calculator">
+
+<p>Enter Function f(x)</p>
+
+<input type="text" id="functionInput" placeholder="Example: x^3 + 2*x^2">
+
+<br>
+
+<button onclick="calculate()">Calculate</button>
+
+<div class="result">
+<p>First Derivative: <span id="d1"></span></p>
+<p>Second Derivative: <span id="d2"></span></p>
+<p>Third Derivative: <span id="d3"></span></p>
+</div>
+
+</div>
+
+<div class="math-row">∑ ∫ π √ ∆ ∞ ≈ ∑ ∫ π √ ∆ ∞</div>
+<div class="math-row">√ ∆ ∞ ≈ ∑ ∫ π √ ∆ ∞ ≈</div>
+
+<script>
+
+function calculate(){
+
+let f = document.getElementById("functionInput").value;
+
+try{
+
+let d1 = math.derivative(f,'x').toString();
+let d2 = math.derivative(d1,'x').toString();
+let d3 = math.derivative(d2,'x').toString();
+
+document.getElementById("d1").innerHTML = d1;
+document.getElementById("d2").innerHTML = d2;
+document.getElementById("d3").innerHTML = d3;
+
+}
+catch{
+alert("Enter valid function like x^3 + 2*x");
+}
+
+}
+
+</script>
+
+</body>
+</html>
